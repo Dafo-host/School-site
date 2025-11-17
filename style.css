@@ -1,0 +1,252 @@
+body { font-family: 'Arial', sans-serif; margin: 0; background: #f0f7ff; color: #333; }
+header { background: #ffffff; padding: 10px 20px; box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1); }
+nav { display: flex; justify-content: center; }
+nav a { margin: 0 15px; text-decoration: none; color: #007bff; font-weight: bold; padding: 5px 10px; border-radius: 4px; transition: background-color 0.3s; }
+nav a:hover { background-color: #e9f5ff; color: #0056b3; }
+.hero { padding: 60px 40px; background: linear-gradient(135deg, #ff80a5, #8a2be2); /* По-пъстър градиент */ color: white; text-align: center; border-bottom-left-radius: 20px; border-bottom-right-radius: 20px; margin-bottom: 20px;}
+.hero h1 { font-size: 2.5em; margin-bottom: 10px; }
+.hero p { font-size: 1.2em; }
+.content { padding: 20px; max-width: 1200px; margin: 0 auto; }
+.content h2 { color: #8a2be2; border-bottom: 2px solid #ff80a5; padding-bottom: 5px; margin-bottom: 20px; }
+
+/* Стил за Новини */
+article { background: #ffffff; border: 1px solid #ddd; border-radius: 8px; margin-bottom: 15px; padding: 15px; box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05); }
+article h3 { color: #007bff; margin-top: 0; }
+article p { margin: 5px 0; }
+.news-summary { margin-top: 10px; font-style: italic; color: #555; }
+
+/* Стил за Програми */
+.content ul { list-style: square; padding-left: 20px; }
+.content ul li { margin-bottom: 10px; line-height: 1.5; }
+
+/* Стил за Галерия */
+
+/* НОВИ СТИЛОВЕ ЗА ГАЛЕРИЯТА (Среден размер) */
+
+/* Основна мрежа */
+.gallery .grid { 
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); 
+    grid-auto-rows: 220px; /* Височина на редовете */
+    gap: 15px; 
+    margin-top: 30px;
+}
+
+/* Общ контейнер за снимка и текст */
+.gallery-item {
+    position: relative;
+    overflow: hidden;
+    border-radius: 10px; 
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s ease-in-out, box-shadow 0.3s;
+    cursor: pointer;
+}
+
+.gallery-item:hover {
+    transform: scale(1.02); 
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+}
+
+/* Стилове за самите изображения */
+.gallery img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    /* КЛЮЧОВА ПРОМЯНА: Връщаме cover, за да премахнем белите страни */
+    object-fit: cover; 
+}
+
+/* Класове за разчупване на мрежата */
+.gallery-item.wide {
+    grid-column: span 2;
+}
+
+.gallery-item.tall {
+    grid-row: span 2; 
+}
+
+/* Специфични стилове за Еко Акция - гарантираме, че е 2x2 */
+#eko-akcia {
+    grid-column: span 2;
+    grid-row: span 2;
+}
+
+/* Скриване и показване на текста (Hover ефект) */
+.gallery-item .caption {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    padding: 10px 15px;
+    background: rgba(0, 0, 0, 0.75); 
+    color: white;
+    transform: translateY(100%);
+    transition: transform 0.3s ease-in-out;
+}
+
+.gallery-item:hover .caption {
+    transform: translateY(0);
+}
+
+.gallery-item .caption h4 {
+    margin: 0 0 5px 0;
+    font-size: 1.1em;
+}
+
+.gallery-item .caption p {
+    margin: 0;
+    font-size: 0.9em;
+}
+
+
+/* Responsive корекции */
+@media (max-width: 992px) {
+    /* На средни екрани всички снимки стават 1x1, за да не се чупи Grid-а */
+    .gallery-item.wide,
+    .gallery-item.tall,
+    #eko-akcia {
+        grid-column: span 1;
+        grid-row: span 1;
+    }
+    .gallery .grid {
+        grid-auto-rows: 180px; 
+    }
+}
+
+@media (max-width: 600px) {
+    .gallery .grid { 
+        grid-template-columns: 1fr;
+        grid-auto-rows: 250px;
+    }
+}
+
+/* Стил за Контакти */
+
+.contact-grid {
+    display: flex; /* Активиране на Flexbox за двуколонен дизайн */
+    gap: 40px; /* Разстояние между двете колони */
+    margin-top: 20px;
+    align-items: flex-start; /* Изравняване на елементите отгоре */
+}
+
+/* Лява колона: Информация и Карта */
+.contact-info-map-container {
+    flex: 1; 
+    min-width: 300px;
+}
+
+/* Дясна колона: Форма за съобщение */
+.contact-form-container {
+    flex: 1; 
+    min-width: 300px;
+}
+
+/* Общ стил за картата (изображението с линк) */
+.contact-info-map-container img {
+    width: 100%; 
+    height: auto; 
+    border-radius: 10px; 
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15); /* По-изразена сянка */
+    transition: transform 0.3s;
+}
+
+.contact-info-map-container img:hover {
+    transform: scale(1.01);
+}
+
+/* Стил за формата */
+.contact-form { 
+    background: #ffffff; 
+    padding: 30px; 
+    border-radius: 10px; 
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1); 
+    max-width: 100%; /* За да се побере във flex контейнера */
+    margin: 0; /* Премахване на auto, което центрираше */
+}
+
+.contact-form label { 
+    display: block; 
+    margin-bottom: 15px; 
+    font-weight: bold; 
+    color: #333; 
+}
+
+.contact-form input, .contact-form textarea { 
+    width: 100%; 
+    padding: 12px; 
+    margin: 5px 0 15px 0; 
+    border: 1px solid #ccc; 
+    border-radius: 6px; 
+    box-sizing: border-box; 
+}
+
+.contact-info p { 
+    margin: 8px 0; 
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .contact-grid {
+    flex-direction: column; /* На малки екрани става една колона */
+  }
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  nav a { margin: 0 8px; font-size: 0.9em; }
+  .gallery .grid { grid-template-columns: 1fr; }
+  .hero { padding: 40px 20px; font-size: 90%; }
+}
+
+.programs-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); /* 300px е минимум */
+    gap: 30px; /* Повече разстояние между картите */
+    margin-top: 30px;
+}
+
+.program-card {
+    background: #ffffff;
+    padding: 25px;
+    border-radius: 15px; /* Заоблени ъгли */
+    box-shadow: 0 8px 15px rgba(0, 0, 0, 0.1); /* Сянка за дълбочина */
+    transition: transform 0.3s, box-shadow 0.3s;
+    border-left: 6px solid #ff80a5; /* Цветна линия отляво */
+}
+
+.program-card:hover {
+    transform: translateY(-5px); /* Лека анимация при мишка върху елемента */
+    box-shadow: 0 12px 25px rgba(0, 0, 0, 0.2);
+}
+
+.program-card h3 {
+    color: #8a2be2; /* Същият цвят като на H2 в съдържанието */
+    margin-top: 0;
+    font-size: 1.4em;
+    display: flex;
+    align-items: center;
+}
+
+.program-card h3 span.icon {
+    font-size: 1.5em;
+    margin-right: 10px;
+}
+
+.program-card ul {
+    list-style: none; /* Премахване на стандартните точки */
+    padding-left: 0;
+}
+
+.program-card ul li {
+    background: #e9f5ff; /* Лек син фон за елементите в списъка */
+    padding: 8px;
+    margin-bottom: 5px;
+    border-radius: 5px;
+}
+
+/* Ако използвате Responsive - уверете се, че grid-ът се адаптира */
+@media (max-width: 600px) {
+    .programs-grid {
+        grid-template-columns: 1fr;
+    }
+}

@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Контакти</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header>
+    <nav>
+      <a href="index.html">Начало</a>
+      <a href="about.html">За училището</a>
+      <a href="programs.html">Програми</a>
+      <a href="news.html">Новини</a>
+      <a href="gallery.html">Галерия</a>
+      <a href="contact.html">Контакти</a>
+    </nav>
+  </header>
+  <section class="content">
+    <h2>Свържете се с нас</h2>
+    <p>Ако имате въпроси, можете да използвате формата за контакт или директните ни данни по-долу.</p>
+
+    <div class="contact-info">
+        <h3>Директна информация за връзка</h3>
+        <p><strong>Адрес:</strong> бул. "Иван Вазов" № 10, гр. Пловдив, 4000</p>
+        <p><strong>Телефон:</strong> 032 / 987 654</p>
+        <p><strong>Email:</strong> office@su-ivazov.edu</p>
+        <p><strong>Работно време:</strong> Понеделник - Петък, 08:00 - 17:00 ч.</p>
+    </div>
+
+    <h3>Изпратете ни съобщение</h3>
+    <form class="contact-form" method="post">
+      <label>Име:<br><input type="text" required></label>
+      <label>Email:<br><input type="email" required></label>
+      <label>Съобщение:<br><textarea required rows="6"></textarea></label>
+      <button type="submit">Изпрати запитване</button>
+    </form>
+    
+    <h3 style="margin-top: 40px;">Местоположение (Кликнете, за да видите картата)</h3>
+    <p>Кликнете върху изображението по-долу, за да отворите Google Maps в нов прозорец и да получите упътване до училището:</p>
+
+    <a href="https://www.google.com/maps/search/?api=1&query=СУ+Иван+Вазов+Пловдив" target="_blank" style="display: block; text-align: center; margin-top: 20px;">
+        <img 
+            src="https://via.placeholder.com/600x300?text=КЛИКНЕТЕ+ТУК+ЗА+КАРТА+НА+СУ+Иван+Вазов" 
+            alt="Кликнете тук за карта на СУ Иван Вазов, Пловдив"
+            style="width: 100%; max-width: 600px; height: auto; border-radius: 10px; box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1); cursor: pointer;"
+        />
+    </a>
+
+  </section>
+</body>
+</html>
