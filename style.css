@@ -250,3 +250,56 @@ article p { margin: 5px 0; }
         grid-template-columns: 1fr;
     }
 }
+/* СТИЛОВЕ ЗА СТРАНИЦА "ДОКУМЕНТИ" */
+.documents-group {
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    padding: 15px;
+    margin-bottom: 25px;
+    background-color: #ffffff;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+}
+
+.documents-group h3 {
+    color: #003f7d;
+    border-bottom: 2px solid #ff6ba1; /* Цветна черта */
+    padding-bottom: 5px;
+    margin-top: 0;
+    margin-bottom: 15px;
+}
+
+.documents-group ul {
+    list-style-type: none; /* Премахва стандартните точки */
+    padding: 0;
+}
+
+.documents-group ul li {
+    padding: 8px 0;
+    border-bottom: 1px dashed #eee;
+}
+
+.documents-group ul li:last-child {
+    border-bottom: none;
+}
+
+.documents-group ul li a {
+    text-decoration: none;
+    color: #333;
+    transition: color 0.2s;
+}
+
+.documents-group ul li a:hover {
+    color: #6fb1fc;
+    text-decoration: underline;
+}
+
+.documents-group ul li a.important {
+    font-weight: bold;
+    color: #d9534f; /* Червен цвят за важни линкове */
+}
+
+.documents-group .description {
+    font-size: 0.9em;
+    color: #666;
+    margin: 3px 0 5px 20px; /* Лек отстъп вдясно */
+}
